@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MSP Command Center</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-title">MSP Command Center</div>
+          <div class="brand-sub">Unified Operations &amp; Security</div>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="runner">Tool Runner</button>
+        <button class="nav-item" data-view="jobs">Job Queue</button>
+      </nav>
+
+      <div class="nav-section clients-nav">
+        <div class="nav-label-row">
+          <span class="nav-label">Managed Clients</span>
+          <button id="btn-new-client-side" class="icon-btn" title="Add Client">+</button>
+        </div>
+        <div id="sidebar-clients" class="sidebar-clients"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span id="server-status-text">Connected (Local SQLite)</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Operations Overview</h1>
+          <p id="page-subtitle" class="muted">Multi-client health, live tool execution, IAM blast-radius, and cutover readiness</p>
+        </div>
+        <div class="topbar-actions">
+          <input id="global-search" type="search" class="search-input" placeholder="Filter clients or jobs..." />
+          <button id="btn-refresh" class="btn btn-secondary">Refresh</button>
+          <button id="btn-new-client" class="btn btn-primary">+ New Client</button>
+        </div>
+      </header>
+
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- Overview View -->
+      <section id="view-overview" class="view active">
+        <div id="kpi-grid" class="kpi-grid"></div>
+        <div class="section-header">
+          <h2>Client Fleet Health</h2>
+        </div>
+        <div id="client-grid" class="client-grid"></div>
+
+        <div class="section-header" style="margin-top: 28px;">
+          <h2>Recent Tool Executions</h2>
+          <button class="btn btn-link" data-jump="jobs">View all jobs &rarr;</button>
+        </div>
+        <div id="overview-jobs" class="panel"></div>
+      </section>
+
+      <!-- Client Detail View -->
+      <section id="view-client" class="view">
+        <div id="client-header" class="panel client-hero"></div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="iam">IAM Blast-Radius Graph</button>
+          <button class="tab-btn" data-tab="cutover">Cutover Status Board</button>
+          <button class="tab-btn" data-tab="client-jobs">Client Jobs &amp; Logs</button>
+        </div>
+        <div id="tab-iam" class="tab-panel active"></div>
+        <div id="tab-cutover" class="tab-panel"></div>
+        <div id="tab-client-jobs" class="tab-panel"></div>
+      </section>
+
+      <!-- Tool Runner View -->
+      <section id="view-runner" class="view">
+        <div class="panel runner-bar">
+          <label>Target Client:
+            <select id="runner-client-select"></select>
+          </label>
+          <span class="muted">Select any MSP toolkit module below to run asynchronously against the selected client.</span>
+        </div>
+        <div id="tool-grid" class="tool-grid"></div>
+      </section>
+
+      <!-- Job Queue View -->
+      <section id="view-jobs" class="view">
+        <div class="jobs-layout">
+          <div class="panel">
+            <div class="section-header">
+              <h2>Execution Queue</h2>
+              <select id="jobs-status-filter" class="compact-select">
+                <option value="">All statuses</option>
+                <option value="succeeded">Succeeded</option>
+                <option value="failed">Failed</option>
+                <option value="running">Running</option>
+                <option value="queued">Queued</option>
+              </select>
+            </div>
+            <div id="jobs-table-wrap"></div>
+          </div>
+          <div id="job-inspector" class="panel inspector-panel">
+            <div class="muted">Select a job to inspect stdout, stderr, and structured JSON output.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- New Client Modal -->
+  <div id="client-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add Managed Client</h3>
+        <button id="modal-close" class="icon-btn">&times;</button>
+      </div>
+      <form id="new-client-form" class="modal-form">
+        <label>Organization Name *
+          <input name="name" required placeholder="e.g., Horizon Biotech" />
+        </label>
+        <label>Primary Domain *
+          <input name="domain" required placeholder="e.g., horizonbio.example" />
+        </label>
+        <div class="form-row">
+          <label>Tier
+            <select name="tier">
+              <option value="midmarket">Midmarket</option>
+              <option value="regulated">Regulated</option>
+              <option value="enterprise">Enterprise</option>
+            </select>
+          </label>
+          <label>Primary Contact
+            <input name="primary_contact" placeholder="Name <email>" />
+          </label>
+        </div>
+        <label>Tags (comma-separated)
+          <input name="tags" placeholder="HIPAA, M365-E5, SD-WAN" />
+        </label>
+        <label>Notes
+          <textarea name="notes" rows="2" placeholder="Operational context or cutover notes..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Client</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
