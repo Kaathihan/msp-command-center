@@ -146,3 +146,19 @@ def test_report_downloads_and_validation_errors(live_server: str) -> None:
 
     st, _, _ = _req(f"{live_server}/api/clients/northstar-med/report?format=pdf")
     assert st == 400
+
+
+def test_security_headers(live_server: str) -> None:
+    expected_csp = (
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    )
+
+    for path in ["/", "/api/health", "/api/clients/northstar-med/report?format=html"]:
+        st, headers, _ = _req(f"{live_server}{path}")
+        assert st == 200
+        lowered = {k.lower(): v for k, v in headers.items()}
+        assert lowered.get("content-security-policy") == expected_csp
+        assert lowered.get("x-content-type-options") == "nosniff"
+        assert lowered.get("x-frame-options") == "DENY"
+        assert lowered.get("referrer-policy") == "no-referrer"
