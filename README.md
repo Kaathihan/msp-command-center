@@ -118,6 +118,16 @@ Seeded 'msp.db': 4 clients, 7 jobs, 4 IAM graphs, 18 cutover checks.
 | `GET` / `POST` | `/api/jobs` | List or enqueue tool runs (`202 Accepted`) |
 | `GET` | `/api/jobs/<id>` | Inspect job status, logs, and JSON result |
 
+## Live UI Screenshot
+
+![msp-command-center UI](assets/ui-preview.png)
+
+## Runnable Examples
+
+- [examples/demo.sh](examples/demo.sh) — Executable bash script to seed demo data, start the local server, check `/api/health`, and export a client report.
+- [examples/demo.ps1](examples/demo.ps1) — Windows PowerShell equivalent.
+- [examples/sample-report.md](examples/sample-report.md) — Sample executive Markdown report generated from `/api/clients/acme-fin/report?format=md`.
+
 ## Testing
 
 Install development dependencies and run the test suite:
