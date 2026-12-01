@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-label="msp-command-center light preview">
+  <rect width="880" height="280" rx="12" fill="#ffffff"/>
+  <rect x="20" y="18" width="840" height="244" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+
+  <!-- Window header bar -->
+  <rect x="20" y="18" width="840" height="38" rx="10" fill="#f6f8fa"/>
+  <line x1="20" y1="56" x2="860" y2="56" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="42" cy="37" r="5.5" fill="#ff5f56"/>
+  <circle cx="60" cy="37" r="5.5" fill="#ffbd2e"/>
+  <circle cx="78" cy="37" r="5.5" fill="#27c93f"/>
+  <text x="100" y="41" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">msp-command-center — http://127.0.0.1:8080</text>
+
+  <!-- Status badges -->
+  <rect x="520" y="26" width="96" height="22" rx="11" fill="#ffffff" stroke="#0969da" stroke-width="1"/>
+  <text x="568" y="41" text-anchor="middle" fill="#0969da" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">4 CLIENTS</text>
+
+  <rect x="626" y="26" width="110" height="22" rx="11" fill="#ffffff" stroke="#1a7f37" stroke-width="1"/>
+  <text x="681" y="41" text-anchor="middle" fill="#1a7f37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">18 CHECKS OK</text>
+
+  <rect x="746" y="26" width="98" height="22" rx="11" fill="#ffffff" stroke="#9a6700" stroke-width="1"/>
+  <text x="795" y="41" text-anchor="middle" fill="#9a6700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">IAM: 2 CRIT</text>
+
+  <!-- CLI & Dashboard State -->
+  <text x="42" y="88" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="600">$ msp-command-center serve --init-demo --db msp.db</text>
+  <text x="42" y="114" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">Seeded 'msp.db': 4 clients, 7 jobs, 4 IAM graphs, 18 cutover checks.</text>
+
+  <!-- Fleet rows -->
+  <rect x="42" y="134" width="796" height="46" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="60" cy="157" r="4" fill="#1a7f37"/>
+  <text x="74" y="161" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">ACME-CORP   health: 94%  |  dns-flightcheck: PASS  |  iam-blast: 1 path</text>
+  <rect x="746" y="146" width="78" height="22" rx="5" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1"/>
+  <text x="785" y="161" text-anchor="middle" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">HEALTHY</text>
+
+  <rect x="42" y="190" width="796" height="46" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="60" cy="213" r="4" fill="#9a6700"/>
+  <text x="74" y="217" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">NORTHSTAR   health: 78%  |  cutover-ops: 2 pending |  /api/clients/northstar/report</text>
+  <rect x="746" y="202" width="78" height="22" rx="5" fill="#f6f8fa" stroke="#9a6700" stroke-width="1"/>
+  <text x="785" y="217" text-anchor="middle" fill="#9a6700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">CUTOVER</text>
+</svg>
