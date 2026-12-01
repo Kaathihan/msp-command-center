@@ -1,6 +1,13 @@
 # MSP Command Center
 
+[![CI](https://github.com/Kaathihan/msp-command-center/actions/workflows/ci.yml/badge.svg)](https://github.com/Kaathihan/msp-command-center/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Kaathihan/msp-command-center/actions/workflows/codeql.yml/badge.svg)](https://github.com/Kaathihan/msp-command-center/actions/workflows/codeql.yml)
+
 A self-hosted, zero-dependency, single-command web application and REST API that unifies the MSP operational toolkit (`msp-snap`, `dns-flightcheck`, `iam-blast`, `restore-prove`, `cutover-ops`, `runbook-ops`, `msp-evidence`) into a multi-client operations dashboard with live job execution, interactive IAM blast-radius visualization, cutover status boards, and downloadable client HTML/Markdown reports.
+
+## Why It Exists
+
+Managed Service Providers (MSPs) routinely juggle fragmented point scripts for tenant diagnostics, DNS/MX pre-checks, IAM privilege audits, backup restore proofs, and migration cutovers. **MSP Command Center** consolidates those workflows into a single, air-gap-friendly local control plane with persistent SQLite state, asynchronous job tracking, and executive-ready client reporting—requiring zero third-party runtime packages.
 
 ## Architecture
 
@@ -14,27 +21,6 @@ flowchart LR
     Server --> Reports["Report Engine<br/>(HTML & Markdown Exports)"]
 ```
 
-## Quickstart
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
-
-# Initialize demo database with 4 realistic MSP clients
-.venv/bin/msp-command-center init-demo --db msp.db
-
-# Start the web UI and REST API
-.venv/bin/msp-command-center serve --host 127.0.0.1 --port 8080 --db msp.db
-```
-
-Or initialize and serve in one command:
-
-```bash
-.venv/bin/msp-command-center serve --init-demo --db msp.db
-```
-
-Then open `http://127.0.0.1:8080` in your browser.
-
 ## Core Capabilities
 
 - **Multi-Client Fleet Dashboard**: Track health scores, tiers, tags, open cutover failures, and recent tool runs across all managed clients.
@@ -42,6 +28,58 @@ Then open `http://127.0.0.1:8080` in your browser.
 - **Interactive IAM Blast-Radius Graph**: Layered SVG visualization (`Principals -> Groups -> Roles -> Apps/Resources`) highlighting critical privilege-escalation paths and remediation guidance.
 - **Cutover Live-Status Board**: Phase-grouped (`pre-flight`, `dns-mx`, `firewall-nat`, `validation`) check board with interactive status updates and automatic client health recomputation.
 - **Executive Client Reports**: Downloadable, self-contained HTML and Markdown reports via `/api/clients/<id>/report?format=html|md`.
+
+## Installation
+
+Requires Python 3.11 or newer.
+
+### Linux / macOS
+
+```bash
+git clone https://github.com/Kaathihan/msp-command-center.git && cd msp-command-center
+python3 -m venv .venv
+.venv/bin/pip install -e .
+```
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/Kaathihan/msp-command-center.git; cd msp-command-center
+python -m venv .venv
+.venv\Scripts\pip install -e .
+```
+
+## Quickstart & Usage
+
+### 1. Seed the Demo Database & Launch the Dashboard
+
+```bash
+# Seed 4 realistic MSP clients, IAM graphs, jobs, and cutover checks
+.venv/bin/msp-command-center init-demo --db msp.db
+
+# Start the web UI and REST API
+.venv/bin/msp-command-center serve --host 127.0.0.1 --port 8080 --db msp.db
+```
+
+Or initialize and serve in a single command:
+
+```bash
+.venv/bin/msp-command-center serve --init-demo --db msp.db
+```
+
+Then open `http://127.0.0.1:8080` in your browser.
+
+### Sample CLI Output
+
+```text
+$ .venv/bin/msp-command-center init-demo --db msp.db
+Seeded 'msp.db': 4 clients, 7 jobs, 4 IAM graphs, 18 cutover checks.
+```
+
+### CLI Reference
+
+- `msp-command-center init-demo [--db msp.db] [--reset]` — Seed SQLite database with realistic MSP demo fixtures (`--reset` clears existing data first).
+- `msp-command-center serve [--host 127.0.0.1] [--port 8080] [--db msp.db] [--init-demo] [--quiet]` — Start the local web UI and REST API server.
 
 ## REST API Endpoints
 
@@ -58,9 +96,12 @@ Then open `http://127.0.0.1:8080` in your browser.
 | `GET` / `POST` | `/api/jobs` | List or enqueue tool runs (`202 Accepted`) |
 | `GET` | `/api/jobs/<id>` | Inspect job status, logs, and JSON result |
 
-## Development & Testing
+## Testing
+
+Install development dependencies and run the test suite:
 
 ```bash
+.venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest -v
 ```
 
